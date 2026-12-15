@@ -5,7 +5,7 @@ test.describe('Account navigation', () => {
     await accountPage.goto();
     const profilePage = await accountPage.openProfile();
 
-    await expect(page).toHaveURL(/\/dk\/account\/orders$/);
+    await expect(page).toHaveURL(/\/dk\/account\/profile$/);
     await expect(profilePage.wrapper).toBeVisible();
   });
 });
