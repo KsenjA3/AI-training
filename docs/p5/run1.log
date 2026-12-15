@@ -1,0 +1,12 @@
+user@PC-D32P7G7MWK AI-training % npm test
+
+> ai-training@1.0.0 test
+> playwright test
+
+
+Running 8 tests using 1 worker
+  8 passed (34.1s)
+
+To open last HTML report run:
+
+  npx playwright show-report

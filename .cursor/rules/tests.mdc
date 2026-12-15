@@ -1,0 +1,24 @@
+---
+description: Spec conventions from this repo — fixtures, no selectors, assertions in tests.
+globs: tests/**/*.ts
+alwaysApply: false
+---
+
+# Tests
+
+`*.spec.ts`: `test` и `expect` — из `fixtures/`. POM приходит фикстурой (`loginPage`), не через `new LoginPage(page)` в спеке.
+
+`*.setup.ts`: `import { test as setup } from '@playwright/test'`, страница через `AuthHelper`, не через фикстуры. `expect-expect` выключен: setup ждёт через POM (`waitForLoaded`), не через `expect()`.
+
+ESLint на `tests/**/*.ts` запрещает:
+
+- `locator()` / `getBy*()` / `$` / `$$` — селекторы только в `pages/`
+- `page.goto()` — открывать через Page Object `goto()`
+- `waitForTimeout`
+- `test.only` и `test.skip` (запрет репозитория, не Playwright API)
+
+- Ассерты в спеке, на локаторах POM: `await expect(loginPage.errorMessage).toHaveText(...)`.
+- Имя: `ID: what is expected` (`AUTH-02: error is shown for a wrong password`).
+- Тест изолирован. Данные — `data/` / фикстура `customer`, email не хардкодить.
+
+Эталон: @tests/auth/login.spec.ts

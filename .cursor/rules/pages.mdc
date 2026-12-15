@@ -1,0 +1,18 @@
+---
+description: Page Object conventions from this repo — locators, actions, no assertions.
+globs: pages/**/*.ts
+alwaysApply: false
+---
+
+# Page Objects
+
+Селекторы живут только в `pages/`. Стратегия — `docs/p5/decision.md` (фреймворк важнее теории).
+
+- Storefront: `getByTestId` с `page` (как в `login.page.ts`). Общий корень (`this.root.getByTestId(...)`) — только если он уже есть у компонента; не XPath и не индекс.
+- Admin (`pages/admin/`): нет `data-testid` — `getByRole` / `getByPlaceholder`.
+- Класс отдаёт локаторы и действия. `expect(...)` в POM нет. Состояние — локатор, не метод вроде `errorText()`.
+- Навигация — `goto()` (у компонентов вроде `AccountNav` его нет). Навигационное действие возвращает следующий page class (`login` → `AccountOverviewPage`); `search` / `waitForLoaded` — нет.
+- Без `waitForTimeout` (конвенция README; ESLint на `pages/` это не проверяет).
+
+Эталон storefront: @pages/login/login.page.ts
+Эталон admin: @pages/admin/admin-orders.page.ts

@@ -1,0 +1,304 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: admin/admin.spec.ts >> Admin >> ADM-03: product details show title, handle and Published status
+- Location: tests/admin/admin.spec.ts:29:7
+
+# Error details
+
+```
+Error: expect(locator).toHaveText(expected) failed
+
+Locator: getByRole('paragraph', { name: 'Handle', exact: true }).locator('..').getByRole('paragraph').filter({ hasNotText: 'Handle' })
+Expected: "/sweatshirt"
+Timeout: 5000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "toHaveText" getByRole('paragraph', { name: 'Handle', exact: true }).locator('..').getByRole('paragraph').filter({ hasNotText: 'Handle' }) with timeout 5000ms
+  - waiting for getByRole('paragraph', { name: 'Handle', exact: true }).locator('..').getByRole('paragraph').filter({ hasNotText: 'Handle' })
+
+```
+
+```yaml
+- complementary:
+  - button "D Default Store":
+    - text: D
+    - paragraph: Default Store
+    - img
+  - separator
+  - navigation:
+    - button "Search ⌘K":
+      - img
+      - paragraph: Search
+      - paragraph: ⌘K
+    - link "Orders":
+      - /url: /app/orders
+      - img
+      - paragraph: Orders
+    - link "Products":
+      - /url: /app/products
+      - img
+      - paragraph: Products
+    - list:
+      - listitem:
+        - link "Collections":
+          - /url: /app/collections
+          - paragraph: Collections
+      - listitem:
+        - link "Categories":
+          - /url: /app/categories
+          - paragraph: Categories
+      - listitem:
+        - link "Options":
+          - /url: /app/product-options
+          - paragraph: Options
+    - link "Inventory":
+      - /url: /app/inventory
+      - img
+      - paragraph: Inventory
+    - link "Customers":
+      - /url: /app/customers
+      - img
+      - paragraph: Customers
+    - link "Promotions":
+      - /url: /app/promotions
+      - img
+      - paragraph: Promotions
+    - link "Price Lists":
+      - /url: /app/price-lists
+      - img
+      - paragraph: Price Lists
+  - link "Settings":
+    - /url: /app/settings
+    - img
+    - paragraph: Settings
+  - separator
+  - button "A admin@sandbox.local":
+    - text: A
+    - paragraph: admin@sandbox.local
+    - img
+- button:
+  - img
+- list:
+  - listitem:
+    - link "Products":
+      - /url: /app/products
+    - img
+  - listitem: Medusa Sweatshirt
+- button "Customize layout":
+  - img
+- button:
+  - img
+- main:
+  - heading "Medusa Sweatshirt" [level=1]
+  - text: Published
+  - button:
+    - img
+  - paragraph: Description
+  - paragraph: Reimagine the feeling of a classic sweatshirt. With our cotton sweatshirt, everyday essentials no longer have to be ordinary.
+  - paragraph: Subtitle
+  - paragraph: "-"
+  - paragraph: Handle
+  - paragraph: /sweatshirt
+  - paragraph: Material
+  - paragraph: "-"
+  - paragraph: Discountable
+  - paragraph: "True"
+  - heading "Media" [level=2]
+  - button:
+    - img
+  - img
+  - link "Medusa Sweatshirt image":
+    - /url: /app/products/prod_01M9T97S0J81Z4GQTZ9PAB2PG7/media
+    - img "Medusa Sweatshirt image"
+  - link "Medusa Sweatshirt image":
+    - /url: /app/products/prod_01M9T97S0J81Z4GQTZ9PAB2PG7/media
+    - img "Medusa Sweatshirt image"
+  - heading "Options" [level=2]
+  - button:
+    - img
+  - paragraph: Size
+  - text: L M S XL
+  - button:
+    - img
+  - heading "Variants" [level=2]
+  - button:
+    - img
+  - button:
+    - img
+  - searchbox "Search"
+  - img:
+    - img
+  - button:
+    - img
+  - link "Create":
+    - /url: /app/products/prod_01M9T97S0J81Z4GQTZ9PAB2PG7/variants/create
+  - table:
+    - rowgroup:
+      - row "Title SKU Size Inventory":
+        - columnheader
+        - columnheader "Title":
+          - button "Title":
+            - text: Title
+            - img
+        - columnheader "SKU":
+          - button "SKU":
+            - text: SKU
+            - img
+        - columnheader "Size"
+        - columnheader "Inventory"
+        - columnheader
+    - rowgroup:
+      - row "S SWEATSHIRT-S S 1000000 available at 1 location":
+        - cell:
+          - img
+        - cell "S"
+        - cell "SWEATSHIRT-S"
+        - cell "S"
+        - cell "1000000 available at 1 location"
+        - cell:
+          - button:
+            - img
+      - row "M SWEATSHIRT-M M 1000000 available at 1 location":
+        - cell:
+          - img
+        - cell "M"
+        - cell "SWEATSHIRT-M"
+        - cell "M"
+        - cell "1000000 available at 1 location"
+        - cell:
+          - button:
+            - img
+      - row "XL SWEATSHIRT-XL XL 1000000 available at 1 location":
+        - cell:
+          - img
+        - cell "XL"
+        - cell "SWEATSHIRT-XL"
+        - cell "XL"
+        - cell "1000000 available at 1 location"
+        - cell:
+          - button:
+            - img
+      - row "L SWEATSHIRT-L L 1000000 available at 1 location":
+        - cell:
+          - img
+        - cell "L"
+        - cell "SWEATSHIRT-L"
+        - cell "L"
+        - cell "1000000 available at 1 location"
+        - cell:
+          - button:
+            - img
+  - paragraph: "1"
+  - img
+  - paragraph: 4 of 4 results
+  - paragraph: 1 of 1 pages
+  - button "Prev" [disabled]
+  - button "Next" [disabled]
+  - heading "Metadata" [level=2]
+  - text: 0 keys
+  - link:
+    - /url: /app/products/prod_01M9T97S0J81Z4GQTZ9PAB2PG7/metadata/edit
+    - img
+  - heading "JSON" [level=2]
+  - text: 32 keys
+  - button:
+    - img
+  - heading "Sales Channels" [level=2]
+  - button:
+    - img
+  - img
+  - paragraph: Default Sales Channel
+  - paragraph: Available in 1 of 1 sales channels
+  - heading "Shipping configuration" [level=2]
+  - button:
+    - img
+  - link "Default Shipping Profile default":
+    - /url: /app/settings/locations/shipping-profiles/sp_01M9T97R1FXGN37JNZZ04Q3CDB
+    - img
+    - paragraph: Default Shipping Profile
+    - paragraph: default
+    - img
+  - heading "Organize" [level=2]
+  - button:
+    - img
+  - paragraph: Tags
+  - paragraph: "-"
+  - paragraph: Type
+  - paragraph: "-"
+  - paragraph: Collection
+  - paragraph: "-"
+  - paragraph: Categories
+  - link "Sweatshirts":
+    - /url: /app/categories/pcat_01M9T97RWXG5SG754YKGWY5E7X
+  - heading "Attributes" [level=2]
+  - button:
+    - img
+  - paragraph: Height
+  - paragraph: "-"
+  - paragraph: Width
+  - paragraph: "-"
+  - paragraph: Length
+  - paragraph: "-"
+  - paragraph: Weight
+  - text: "400"
+  - paragraph: MID code
+  - paragraph: "-"
+  - paragraph: HS code
+  - paragraph: "-"
+  - paragraph: Country of origin
+  - paragraph
+- region "Notifications alt+T"
+```
+
+# Test source
+
+```ts
+  1  | import { test, expect } from '../../fixtures';
+  2  | import { env, SESSION_STORAGE_STATE } from '../../config/env';
+  3  | 
+  4  | test.describe('Admin', () => {
+  5  |   test.describe('Login', () => {
+  6  |     // This test checks the admin login itself: keep the stand cookie, drop the admin session.
+  7  |     test.use({ storageState: SESSION_STORAGE_STATE });
+  8  | 
+  9  |     test('ADM-01: admin logs in with valid credentials', async ({ adminLoginPage }) => {
+  10 |       await adminLoginPage.goto();
+  11 |       const ordersPage = await adminLoginPage.login(env.adminEmail, env.adminPassword);
+  12 | 
+  13 |       await expect(ordersPage.heading).toBeVisible();
+  14 |       await expect(ordersPage.sidebar.userMenu).toContainText(env.adminEmail);
+  15 |     });
+  16 |   });
+  17 | 
+  18 |   test('ADM-02: customer registered on the storefront is listed in admin', async ({
+  19 |     adminOrdersPage,
+  20 |     customer,
+  21 |   }) => {
+  22 |     await adminOrdersPage.goto();
+  23 |     const customersPage = await adminOrdersPage.openCustomers();
+  24 |     await customersPage.search(customer.email);
+  25 | 
+  26 |     await expect(customersPage.rowByEmail(customer.email)).toBeVisible();
+  27 |   });
+  28 | 
+  29 |   test('ADM-03: product details show title, handle and Published status', async ({
+  30 |     adminProductPage,
+  31 |   }) => {
+  32 |     await adminProductPage.goto('Medusa Sweatshirt');
+  33 |     await adminProductPage.waitForLoaded();
+  34 | 
+  35 |     await expect(adminProductPage.heading).toHaveText('Medusa Sweatshirt');
+> 36 |     await expect(adminProductPage.handleValue).toHaveText('/sweatshirt');
+     |                                                ^ Error: expect(locator).toHaveText(expected) failed
+  37 |     await expect(adminProductPage.statusBadge).toHaveText('Published');
+  38 |   });
+  39 | });
+  40 | 
+```

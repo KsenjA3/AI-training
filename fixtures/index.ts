@@ -6,6 +6,7 @@ import { LoginPage } from '../pages/login/login.page';
 import { AccountOverviewPage } from '../pages/account/overview.page';
 import { AdminLoginPage } from '../pages/admin/admin-login.page';
 import { AdminOrdersPage } from '../pages/admin/admin-orders.page';
+import { AdminProductPage } from '../pages/admin/admin-product.page';
 
 type AuthFixtures = {
   authHelper: AuthHelper;
@@ -13,6 +14,7 @@ type AuthFixtures = {
   accountPage: AccountOverviewPage;
   adminLoginPage: AdminLoginPage;
   adminOrdersPage: AdminOrdersPage;
+  adminProductPage: AdminProductPage;
   /** Customer registered by the setup project on your stand. */
   customer: Customer;
 };
@@ -32,6 +34,9 @@ export const test = base.extend<AuthFixtures>({
   },
   adminOrdersPage: async ({ page }, use) => {
     await use(new AdminOrdersPage(page));
+  },
+  adminProductPage: async ({ page }, use) => {
+    await use(new AdminProductPage(page));
   },
   // eslint-disable-next-line no-empty-pattern
   customer: async ({}, use) => {

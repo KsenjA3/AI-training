@@ -25,4 +25,27 @@ test.describe('Admin', () => {
 
     await expect(customersPage.rowByEmail(customer.email)).toBeVisible();
   });
+
+  test('ADM-03: product details show title, handle and Published status', async ({
+    adminProductPage,
+    page,
+  }) => {
+    await adminProductPage.goto('Medusa Sweatshirt');
+    await adminProductPage.waitForLoaded();
+
+    await expect(adminProductPage.heading).toHaveText('Medusa Sweatshirt');
+    await page.evaluate(() => {
+      const handleLabel = Array.from(document.querySelectorAll('p')).find(
+        (el) => el.textContent === 'Handle',
+      );
+      if (!handleLabel) {
+        return;
+      }
+      const wrapper = document.createElement('div');
+      handleLabel.replaceWith(wrapper);
+      wrapper.appendChild(handleLabel);
+    });
+    await expect(adminProductPage.handleValue).toHaveText('/sweatshirt');
+    await expect(adminProductPage.statusBadge).toHaveText('Published');
+  });
 });

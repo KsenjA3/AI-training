@@ -1,0 +1,37 @@
+---
+description: Устойчивые Playwright-локаторы — роль, имя, testid; без XPath и индексов.
+globs: pages/**/*.ts
+alwaysApply: false
+---
+
+# Устойчивые локаторы
+
+Приоритет Playwright: `getByRole` (роль + accessible name) → `getByLabel` → `getByPlaceholder` → `getByAltText` → `getByTitle` → `getByTestId`. CSS и XPath привязаны к DOM и ломаются при смене вёрстки.
+
+В этом репо:
+- Storefront (`/dk`): есть `data-testid` — `getByTestId`. Если у компонента есть корень — искать внутри него (`this.root.getByTestId(...)`).
+- Admin (`/app`): `data-testid` нет — `getByRole` с `name`; нет accessible name — `getByPlaceholder` / `getByLabel`. Не выдумывать testid.
+
+## Устойчивость (P9)
+
+Кандидат устойчив, только если одновременно:
+
+- ровно одно совпадение на странице (считать в DevTools на всём документе, не по фрагменту HTML);
+- не зависит от структуры DOM (`locator('..')`, сосед, длинный CSS, `nth`);
+- не зависит от авто-генерируемых значений (`id="radix:…"`, hash);
+- не зависит от текста интерфейса и локализации (подпись «Handle», «Orders»; `getByText` по лейблу).
+
+Если в разметке нет testid / accessible name / стабильного атрибута, все четыре пункта сразу не закрыть. Не чинить это выдуманным `data-testid`, XPath или индексом. Выбрать того, кто закрывает больше пунктов; `getByRole({ name })` в Admin — принятый запасной признак (`docs/p5/decision.md`), но локализация name всё равно ломает.
+
+## Эталон
+
+Storefront: @pages/login/login.page.ts @pages/account/account-nav.component.ts
+Admin: @pages/admin/admin-login.page.ts @pages/admin/admin-sidebar.component.ts
+
+## Не писать
+
+```ts
+page.locator('#app > div:nth-child(2) > input');
+page.locator('xpath=//aside//a[1]');
+page.getByRole('link').nth(0);
+```

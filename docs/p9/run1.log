@@ -1,0 +1,48 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+Running 3 tests using 1 worker
+
+(node:70195) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/3] [setup] › tests/auth/admin.setup.ts:8:6 › open stand session and log in to admin
+[2/3] [setup] › tests/auth/global.setup.ts:7:6 › open stand session and register customer
+(node:70300) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[3/3] [admin] › tests/admin/admin.spec.ts:29:7 › Admin › ADM-03: product details show title, handle and Published status
+  1) [admin] › tests/admin/admin.spec.ts:29:7 › Admin › ADM-03: product details show title, handle and Published status 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByText('Handle', { exact: true }).locator('..').getByRole('paragraph').filter({ hasNotText: 'Handle' })
+    Expected: "/sweatshirt"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" getByText('Handle', { exact: true }).locator('..').getByRole('paragraph').filter({ hasNotText: 'Handle' }) with timeout 5000ms
+      - waiting for getByText('Handle', { exact: true }).locator('..').getByRole('paragraph').filter({ hasNotText: 'Handle' })
+
+
+      46 |       wrapper.appendChild(handleLabel);
+      47 |     });
+    > 48 |     await expect(adminProductPage.handleValue).toHaveText('/sweatshirt');
+         |                                                ^
+      49 |     await expect(adminProductPage.statusBadge).toHaveText('Published');
+      50 |   });
+      51 | });
+        at /Users/user/StudioProjects/AI-training/tests/admin/admin.spec.ts:48:48
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/admin-admin-Admin-ADM-03-p-1d6c1-handle-and-Published-status-admin/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/admin-admin-Admin-ADM-03-p-1d6c1-handle-and-Published-status-admin/error-context.md
+
+
+  1 failed
+    [admin] › tests/admin/admin.spec.ts:29:7 › Admin › ADM-03: product details show title, handle and Published status 
+  2 passed (30.0s)
