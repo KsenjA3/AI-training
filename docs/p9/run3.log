@@ -1,0 +1,25 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+Running 8 tests using 1 worker
+
+(node:14863) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/8] [setup] › tests/auth/admin.setup.ts:8:6 › open stand session and log in to admin
+[2/8] [setup] › tests/auth/global.setup.ts:7:6 › open stand session and register customer
+(node:14980) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[3/8] [chromium] › tests/account/profile-navigation.spec.ts:4:7 › Account navigation › ACC-01: profile page opens from the account navigation
+[4/8] [chromium] › tests/auth/login.spec.ts:8:7 › Login › AUTH-01: customer logs in with valid credentials
+[5/8] [chromium] › tests/auth/login.spec.ts:16:7 › Login › AUTH-02: error is shown for a wrong password
+(node:15018) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[6/8] [admin] › tests/admin/admin.spec.ts:9:9 › Admin › Login › ADM-01: admin logs in with valid credentials
+[7/8] [admin] › tests/admin/admin.spec.ts:18:7 › Admin › ADM-02: customer registered on the storefront is listed in admin
+[8/8] [admin] › tests/admin/admin.spec.ts:29:7 › Admin › ADM-03: product details show title, handle and Published status
+  8 passed (40.2s)
