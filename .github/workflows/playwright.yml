@@ -23,7 +23,7 @@ jobs:
     - name: Install dependencies
       run: npm ci
     - name: Lint
-      run: npm run lintt
+      run: npm run lint
     - name: Typecheck
       run: npm run typecheck
     - name: Skip e2e without a stand
